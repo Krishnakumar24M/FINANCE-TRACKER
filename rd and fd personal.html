@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investments - Personal Finance Tracker</title>
+    <link rel="icon" href="login.webp">
+    <link rel="stylesheet" href="rd ad fd personal.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Finance Tracker</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn" id="nav-dashboard">DASHBOARD</button></li>
+                <li><button class="nav-btn" id="nav-expenses">EXPENSES</button></li>
+                <li><button class="nav-btn active-btn" id="nav-personal">RD AND FD PERSONAL</button></li>
+                <li><button class="nav-btn" id="nav-calculator">RD AND FD CALCULATOR</button></li>
+                <li><button class="nav-btn" id="nav-reports">REPORTS</button></li>
+                <li><button class="nav-btn logout-btn" id="logout-btn">LOGOUT</button></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Fixed & Recurring Deposits</h1>
+                    <p class="subtitle">Monitor and grow your long-term investment assets</p>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="metrics-grid">
+                    <div class="metric-card card-total">
+                        <div class="card-icon">💰</div>
+                        <div class="metric-info">
+                            <h3>Total Investment</h3>
+                            <p class="amount" id="total-invested">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="metric-card card-maturity">
+                        <div class="card-icon">📈</div>
+                        <div class="metric-info">
+                            <h3>Estimated Maturity</h3>
+                            <p class="amount" id="total-maturity">₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workspace-card">
+                    <div class="card-header-actions">
+                        <h2>Active Investment Portfolio</h2>
+                        <button class="action-trigger-btn" id="open-modal-btn">➕ Book New Deposit</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>Principal (₹)</th>
+                                    <th>Rate (% p.a.)</th>
+                                    <th>Tenure</th>
+                                    <th>Maturity Amount (₹)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-table-body">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        <div class="empty-state-icon">📭</div>
+                                        <p>No deposit records loaded. Click button above to initialize portfolio assets.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="record-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Initialize Asset Booking Record</h2>
+                <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <form id="investment-form" class="modal-form">
+                <div class="form-group">
+                    <label for="form-type">Investment Product Class</label>
+                    <select id="form-type" required>
+                        <option value="FD">Fixed Deposit (FD)</option>
+                        <option value="RD">Recurring Deposit (RD)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="form-amount-label" for="form-amount">Principal Lump-Sum Amount (₹)</label>
+                        <input type="number" id="form-amount" placeholder="e.g. 50000" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-rate">Interest Rate (% p.a.)</label>
+                        <input type="number" id="form-rate" step="0.01" placeholder="e.g. 7.1" min="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-tenure">Tenure Duration (Years)</label>
+                        <input type="number" id="form-tenure" placeholder="e.g. 3" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-date">Booking Effective Value Date</label>
+                        <input type="date" id="form-date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-form-btn">Commit Investment Asset</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="rd and fd personal.js"></script>
+</body>
+</html>

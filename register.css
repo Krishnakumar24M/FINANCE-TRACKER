@@ -1,0 +1,26 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background:url("backlogin.jpg" )no-repeat;
+    background-size: cover;
+    background-position: center;  
+}
+.one{
+    color:blue;
+    font-size: 28px;
+}
+.two{
+    color:blue;
+    font-size: 28px;}
+.three{
+    color:blue;
+    font-size: 28px;
+    background-color:lightblue;
+    opacity: 0.5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid blue;
+    box-shadow:white 5px 64px 65px;;
+}

@@ -1,0 +1,222 @@
+
+
+/* Base Body Engine Configuration */
+body {
+    background: url("backlogin.jpg") no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Header Banner Layout */
+.one {
+    color: black;
+    padding-left: 40px;
+    margin-top: 20px;
+}
+.one h1 {
+    font-size: 32px;
+}
+.subtitle {
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+hr {
+    margin: 15px 40px;
+    border: 0;
+    border-top: 1px solid black;
+}
+
+/* User Profile Frame */
+.two {
+    margin-left: 110px;
+    margin-top: 20px;
+}
+.profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid black;
+    display: block;
+}
+
+/* Dashboard Structural Flex Layout engine */
+.main-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px; 
+    margin: 20px 40px;
+}
+
+/* Navigation Left Side Menu Panel */
+.sidebar {
+    list-style-type: none;
+    color: black;
+    font-weight: bold;
+    font-size: 20px;
+    font-style: oblique;
+    width: 220px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: lightgray;
+    padding: 20px;
+    flex-shrink: 0; 
+}
+.sidebar h2 {
+    text-align: left;
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.nav-btn {
+    background-color: darkgray;
+    border: none;
+    border-radius: 10px;
+    margin-top: 15px;
+    width: 100%;
+    height: 40px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+.nav-btn:hover {
+    background-color: #a9a9a9; 
+}
+.active-btn {
+    background-color: #8c8c8c;
+    color: white;
+}
+.logout-btn:hover {
+    background-color: #c62828;
+    color: white;
+}
+
+/* Right Dashboard Main Workspace Canvas (.five) */
+.five {
+    background-color: lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}  
+
+/* Rows Layout Flex Boxes */
+.metrics-row, .charts-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+}
+
+/* --- Row 1: Balanced High Level Metric Box Frameworks --- */
+.box1, .box2, .box3 {
+    background-color: white;     
+    border: 1px solid black;     
+    border-radius: 8px;          
+    padding: 25px 15px;
+    text-align: center;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+.box1 { flex: 340; } /* Retains proportion relative allocations */
+.box2 { flex: 300; }
+.box3 { flex: 300; }
+
+.box1 h3, .box2 h3, .box3 h3 {
+    font-size: 16px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.box1 h2, .box2 h2, .box3 h2 {
+    margin: 0;
+    font-size: 28px;
+    color: black;
+}
+
+/* --- Row 2: Balanced Deep Dive Analytics Canvas Panels --- */
+.box4 {
+    flex: 340; 
+    height: 500px;
+    background-color: white;     
+    border: 1px solid black;     
+    border-radius: 8px;          
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.box5 {
+    flex: 620; 
+    height: 500px;
+    background-color: white;     
+    border: 1px solid black;     
+    border-radius: 8px;          
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.box4 h2, .box5 h2 {
+    font-size: 20px;
+    color: black;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Internal Presentation Alignment Utilities */
+.placeholder-content {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+    color: #888;
+    font-style: italic;
+}
+/* Metric Interaction Feedback Layouts */
+#display-salary, #display-expense, #display-balance {
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#display-salary:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+/* Subtle clue adding a dashed border beneath the salary text representing editable content */
+#display-salary {
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.4);
+    display: inline-block;
+    padding-bottom: 2px;
+}
+/* ==========================================
+   7. ChartJS Element Positioning Canvas Wrappers
+   ========================================== */
+.chart-container {
+    position: relative;
+    width: 100%; 
+    height: 320px; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    margin: 0 auto;
+}
+
+/* Forces canvas elements to adjust within their wrappers without clipping */
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

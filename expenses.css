@@ -1,0 +1,468 @@
+/* ==========================================
+   1. Base Body & General Config Engine 
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url("backlogin.jpg") no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Header Banner Layout */
+.one {
+    color: black;
+    padding-left: 40px;
+    margin-top: 20px;
+}
+.one h1 {
+    font-size: 32px;
+}
+.subtitle {
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+hr {
+    margin: 15px 40px;
+    border: 0;
+    border-top: 1px solid black;
+}
+
+/* Dashboard Structural Flex Layout Engine */
+.main-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px; 
+    margin: 20px 40px;
+}
+
+/* ==========================================
+   2. Integrated Welcome Card Sidebar Panel
+   ========================================== */
+.sidebar-card {
+    list-style-type: none;
+    color: black;
+    width: 220px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: lightgray;
+    padding: 20px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Flex Container Aligning Picture Inline with Greeting Text */
+.welcome-profile-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 5px;
+}
+
+.sidebar-profile-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid black;
+    object-fit: cover;
+}
+
+.welcome-text-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome-title {
+    font-size: 11px;
+    color: #444;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-profile-name {
+    font-size: 16px;
+    color: black;
+    margin: 2px 0 0 0;
+    font-weight: bold;
+    font-style: oblique;
+}
+
+.sidebar-divider {
+    margin: 15px 0;
+    border: 0;
+    border-top: 1px solid black;
+}
+
+/* Navigation Links Layout */
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Handled perfectly via dashboard margins */
+    padding: 0;
+    margin: 0;
+}
+
+.nav-btn {
+    background-color: darkgray;
+    border: none;
+    border-radius: 10px;
+    margin-top: 15px;
+    width: 100%;
+    height: 40px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.nav-btn:hover {
+    background-color: #a9a9a9;
+}
+
+.active-btn {
+    background-color: #8c8c8c;
+    color: white;
+}
+
+.logout-btn:hover {
+    background-color: #c62828;
+    color: white;
+}
+
+/* ==========================================
+   3. Workspace Core Container Layouts (.five)
+   ========================================== */
+.five {
+    background-color: lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}  
+
+.expense-workspace {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Inheriting Exact Box Structural Signatures From Dashboard */
+.box4 {
+    flex: 340; 
+    height: 500px;
+    background-color: white;     
+    border: 1px solid black;     
+    border-radius: 8px;          
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.box5 {
+    flex: 620; 
+    height: 500px;
+    background-color: white;     
+    border: 1px solid black;     
+    border-radius: 8px;          
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-header h2 {
+    font-size: 20px;
+    color: black;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin: 0;
+}
+
+/* Smooth Element Fade-in Frames */
+.animate-fade-in {
+    animation: fadeInFrame 0.4s ease-out forwards;
+}
+
+@keyframes fadeInFrame {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   4. Form Input Blocks Formatting
+   ========================================== */
+#expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-block label {
+    font-weight: bold;
+    font-size: 14px;
+    color: black;
+}
+
+.input-block input, .input-block select {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid black;
+    border-radius: 6px;
+    outline: none;
+    background-color: #fafafa;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-block input:focus, .input-block select:focus {
+    background-color: #ffffff;
+    border-width: 1.5px;
+}
+
+.add-expense-btn {
+    width: 100%;
+    height: 40px;
+    background-color: darkgray;
+    color: black;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-expense-btn:hover {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* ==========================================
+   5. Ledger Table Layout Elements
+   ========================================== */
+.table-scroll-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: 1px solid black;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: black;
+}
+
+th {
+    background-color: #fafafa;
+    font-weight: bold;
+    color: black;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 2px solid black;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #e2f0d9;
+    color: #2e7d32;
+    border: 1px solid #c5e1a5;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+.row-fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.3s ease-out;
+}
+
+.delete-btn {
+    background: #fce4e4;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #c62828;
+    color: white;
+}
+
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Category-specific colors */
+.category-food {
+    background: #ffe0b2 !important;
+    color: #e65100 !important;
+    border-color: #ffb74d !important;
+}
+
+.category-rent {
+    background: #b3e5fc !important;
+    color: #01579b !important;
+    border-color: #4fc3f7 !important;
+}
+
+.category-utilities {
+    background: #c8e6c9 !important;
+    color: #1b5e20 !important;
+    border-color: #81c784 !important;
+}
+
+.category-entertainment {
+    background: #f8bbd0 !important;
+    color: #880e4f !important;
+    border-color: #f48fb1 !important;
+}
+
+.category-other {
+    background: #d1c4e9 !important;
+    color: #311b92 !important;
+    border-color: #9fa8da !important;
+}
+
+/* Enhanced table styling */
+.expense-row {
+    transition: background-color 0.2s ease;
+}
+
+.expense-row:hover {
+    background-color: #f9f9f9 !important;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.total-row {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
+}
+
+.total-row td {
+    color: #2e7d32;
+    font-size: 1.05em;
+}
+
+/* Loading spinner */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Form input enhancements */
+.input-block input:valid,
+.input-block select:valid {
+    border-left: 4px solid #22c55e;
+}
+
+.input-block input:invalid:not(:placeholder-shown),
+.input-block select:invalid:not(:placeholder-shown) {
+    border-left: 4px solid #ef4444;
+}
+
+/* Button animations */
+.add-expense-btn {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.add-expense-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.add-expense-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive design improvements */
+@media (max-width: 1024px) {
+    .expense-workspace {
+        flex-direction: column;
+    }
+
+    .box4, .box5 {
+        height: auto;
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        gap: 20px;
+        margin: 20px 15px;
+    }
+
+    .sidebar-card {
+        width: 100%;
+    }
+
+    .welcome-profile-section {
+        width: 100%;
+    }
+
+    .expense-workspace {
+        flex-direction: column;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .category-tag {
+        font-size: 11px;
+    }
+}

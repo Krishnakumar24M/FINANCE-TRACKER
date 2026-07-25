@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker - Manage Your Money</title>
+    <link rel="icon" href="login.webp">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .landing-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .landing-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 3rem;
+        }
+
+        .landing-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .landing-left h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .landing-left p {
+            font-size: 1.1rem;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .landing-right {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .landing-right h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .btn-auth {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-login {
+            background-color: white;
+            color: #667eea;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-register {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-register:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .demo-section {
+            text-align: center;
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .demo-section p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .landing-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .landing-left h1 {
+                font-size: 2rem;
+            }
+
+            .landing-right {
+                padding: 2rem;
+            }
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="landing-content">
+            <div class="landing-left">
+                <div>
+                    <h1>💰 Take Control of Your Finances</h1>
+                    <p>Track expenses, manage investments, and achieve your financial goals with ease.</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>Track daily expenses by category</li>
+                    <li>Manage RD & FD investments</li>
+                    <li>View detailed financial reports</li>
+                    <li>Real-time balance calculations</li>
+                    <li>Secure & private accounts</li>
+                </ul>
+            </div>
+
+            <div class="landing-right">
+                <h2>Get Started Today</h2>
+                <div class="btn-group">
+                    <a href="login.html" class="btn-auth btn-login">Sign In</a>
+                    <a href="register.html" class="btn-auth btn-register">Create Account</a>
+                </div>
+                <div class="demo-section">
+                    <p>🔒 Your financial data is secure and private</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script>
+        // Redirect if already logged in
+        if (SessionManager.isAuthenticated()) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

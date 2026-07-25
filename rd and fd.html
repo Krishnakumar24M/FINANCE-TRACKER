@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Calculator - Personal Finance Tracker</title>
+    <link rel="icon" href="login.webp">
+    <link rel="stylesheet" href="rd and fd.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Finance Tracker</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn" id="nav-dashboard">DASHBOARD</button></li>
+                <li><button class="nav-btn" id="nav-expenses">EXPENSES</button></li>
+                <li><button class="nav-btn" id="nav-personal">RD AND FD PERSONAL</button></li>
+                <li><button class="nav-btn active-btn" id="nav-calculator">RD AND FD CALCULATOR</button></li>
+                <li><button class="nav-btn" id="nav-reports">REPORTS</button></li>
+                <li><button class="nav-btn logout-btn" id="logout-btn">LOGOUT</button></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Fixed & Recurring Deposit Calculator</h1>
+                    <p class="subtitle">Simulate future growth yields on your saved cash wealth instantly</p>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="calculator-workspace">
+                    
+                    <div class="workspace-card calc-input-card">
+                        <div class="calc-tabs">
+                            <button class="tab-toggle-btn active" id="fd-tab">Fixed Deposit (FD)</button>
+                            <button class="tab-toggle-btn" id="rd-tab">Recurring Deposit (RD)</button>
+                        </div>
+
+                        <div class="calculator-form">
+                            <div class="form-group">
+                                <label id="investment-label" for="investment-amount">Principal Amount (₹)</label>
+                                <input type="number" id="investment-amount" value="100000" min="100" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="interest-rate">Interest Rate (% p.a.)</label>
+                                    <input type="number" id="interest-rate" value="7.1" step="0.1" min="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tenure-years">Time Period (Years)</label>
+                                    <input type="number" id="tenure-years" value="5" min="1" max="30" required>
+                                </div>
+                            </div>
+
+                            <button class="action-calculate-btn" id="calc-submit-btn">🔄 Recalculate Returns</button>
+                        </div>
+                    </div>
+
+                    <div class="workspace-card calc-results-card">
+                        <h2 id="result-heading">FD Investment Breakdown</h2>
+                        
+                        <div class="breakdown-ledger">
+                            <div class="result-row">
+                                <span class="row-label">Total Invested Principal:</span>
+                                <span class="row-value" id="display-invested">₹0.00</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="row-label">Estimated Wealth Earned:</span>
+                                <span class="row-value text-green" id="display-interest">₹0.00</span>
+                            </div>
+                            <hr class="ledger-divider">
+                            <div class="result-row total-highlight">
+                                <span class="row-label">Total Maturity Value:</span>
+                                <span class="row-value" id="display-total">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="rd and fd.js"></script>
+</body>
+</html>

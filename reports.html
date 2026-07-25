@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports - Personal Finance Tracker</title>
+    <link rel="icon" href="login.webp">
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Unified Premium App Sidebar Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Finance Tracker</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn" id="nav-dashboard">DASHBOARD</button></li>
+                <li><button class="nav-btn" id="nav-expenses">EXPENSES</button></li>
+                <li><button class="nav-btn" id="nav-personal">RD AND FD PERSONAL</button></li>
+                <li><button class="nav-btn" id="nav-calculator">RD AND FD CALCULATOR</button></li>
+                <li><button class="nav-btn active-btn" id="nav-reports">REPORTS</button></li>
+                <li><button class="nav-btn logout-btn" id="logout-btn">LOGOUT</button></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Canvas Workspace -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Financial Statements & Analytics</h1>
+                    <p class="subtitle">Review your spending distributions and long term savings growth metrics</p>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Analytics Metrics Summary Row Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="card-icon">📈</div>
+                        <div class="metric-info">
+                            <h3>Savings Rate</h3>
+                            <p class="amount text-green" id="report-savings-rate">0%</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon">🏷️</div>
+                        <div class="metric-info">
+                            <h3>Top Expense Category</h3>
+                            <p class="amount text-orange" id="report-top-category">None</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon">🛡️</div>
+                        <div class="metric-info">
+                            <h3>Financial Health Status</h3>
+                            <span class="status-badge" id="report-status-badge">Analyzing...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Ledger Card Table -->
+                <div class="workspace-card animate-fade-in">
+                    <div class="card-header-actions">
+                        <h2>Monthly Statements Overview</h2>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Month Horizon</th>
+                                    <th>Assigned Income / Salary</th>
+                                    <th>Accumulated Expenses</th>
+                                    <th>Net Savings Cushion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body">
+                                <!-- Data rows are dynamically inserted here by reports.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+</html>
