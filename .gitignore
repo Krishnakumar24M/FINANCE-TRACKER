@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+.DS_Store
+finance.db
+*.sqlite
+.vscode/
+.idea/
+dist/
+build/
+*.pem
+*.key

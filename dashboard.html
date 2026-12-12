@@ -172,7 +172,7 @@
         /* Charts Grid */
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
             gap: 1.5rem;
         }
 
@@ -181,26 +181,87 @@
             border-radius: 12px;
             padding: 1.5rem;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .chart-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
         }
 
         .chart-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
             border-bottom: 2px solid #e2e8f0;
         }
 
         .chart-header h3 {
             margin: 0;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .chart-container {
             position: relative;
-            height: 300px;
+            height: 320px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container canvas {
+            max-height: 320px;
+            width: 100% !important;
+        }
+
+        .chart-empty-state {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 1rem;
+            z-index: 2;
+        }
+
+        .chart-empty-state p {
+            margin: 0.4rem 0 0.8rem 0;
+            font-size: 0.85rem;
+            color: #64748b;
+            max-width: 260px;
+        }
+
+        .chart-empty-state a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f1f5f9;
+            color: #2563eb;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .chart-empty-state a:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
         }
 
         /* Responsive */
@@ -313,10 +374,11 @@
 
             <!-- Charts -->
             <div class="charts-grid">
+                <!-- 1. Expense Breakdown: Chart.js Pie Chart -->
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h3>Expenses by Category</h3>
-                        <select id="month-category" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer;">
+                        <h3>🥧 Expenses by Category</h3>
+                        <select id="month-category" style="padding: 0.4rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; font-size: 0.85rem; font-weight: 500;">
                             <option value="All">All Months</option>
                             <option value="January">January</option>
                             <option value="February">February</option>
@@ -334,27 +396,37 @@
                     </div>
                     <div class="chart-container">
                         <canvas id="categoryChart"></canvas>
+                        <div id="category-empty-state" class="chart-empty-state" style="display: none;">
+                            <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">💳</div>
+                            <strong style="color: #0f172a; font-size: 0.95rem;">No Expenses Logged</strong>
+                            <p>Add your daily transactions to visualize your category breakdown pie chart.</p>
+                            <a href="expenses.html">+ Add Expense</a>
+                        </div>
                     </div>
                 </div>
 
+                <!-- 2. Investment Growth: Chart.js Bar Graph -->
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h3>Income vs Expenses</h3>
-                        <select id="month-cashflow" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer;">
-                            <option value="All">All Months</option>
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
+                        <h3>📈 Investment Growth & Returns</h3>
+                        <a href="rd and fd personal.html" style="font-size: 0.85rem; color: #2563eb; text-decoration: none; font-weight: 600;">+ Add Asset</a>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="investmentGrowthChart"></canvas>
+                        <div id="investment-empty-state" class="chart-empty-state" style="display: none;">
+                            <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">🏦</div>
+                            <strong style="color: #0f172a; font-size: 0.95rem;">No Investments Tracked Yet</strong>
+                            <p>Record your RD (Recurring) or FD (Fixed) deposits to view compound maturity growth.</p>
+                            <a href="rd and fd personal.html">+ Record Investment</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Monthly Cash Flow: Income vs Expenses Bar Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📊 Income vs Expenses</h3>
+                        <span style="font-size: 0.8rem; color: #64748b; font-weight: 500;">Annual Trend</span>
                     </div>
                     <div class="chart-container">
                         <canvas id="incomeExpenseChart"></canvas>
@@ -365,7 +437,7 @@
     </div>
 
     <!-- Modal for editing salary -->
-    <div id="salary-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+    <div id="salary-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 2000; align-items: center; justify-content: center;">
         <div style="background: white; border-radius: 12px; padding: 2rem; max-width: 400px; width: 100%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
             <h2 style="margin-bottom: 1.5rem;">Edit Monthly Salary</h2>
             <input type="number" id="salary-input" placeholder="Enter your monthly salary" style="width: 100%; padding: 0.75rem; border: 2px solid #e2e8f0; border-radius: 8px; margin-bottom: 1.5rem; font-size: 1rem;">

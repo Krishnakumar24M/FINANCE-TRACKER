@@ -14,6 +14,7 @@ if (!SessionManager.requireAuth('index.html')) {
 
 // DOM Elements
 let categoryChartInstance = null;
+let investmentGrowthChartInstance = null;
 let incomeExpenseChartInstance = null;
 
 // Initialize Dashboard on Page Load
@@ -40,7 +41,7 @@ async function loadDashboardData() {
         expenseDisplay.textContent = '...';
         balanceDisplay.textContent = '...';
 
-        // Fetch data from API
+        // Fetch aggregated summary data from API
         const response = await fetch(`http://localhost:5001/api/dashboard/summary/${userId}`);
         if (!response.ok) throw new Error('Failed to load dashboard data');
 
@@ -60,7 +61,7 @@ async function loadDashboardData() {
         expenseDisplay.textContent = formatCurrency(totalExpenses);
         balanceDisplay.textContent = formatCurrency(balance);
 
-        // Update chart
+        // Update charts with data
         await updateCharts(data);
     } catch (error) {
         console.error('Dashboard load error:', error);
@@ -75,9 +76,18 @@ async function updateCharts(data) {
     try {
         // Fetch all expenses for category analysis
         const expensesResponse = await fetch(`http://localhost:5001/api/expenses/${userId}`);
-        const allExpenses = await expensesResponse.json();
+        const allExpenses = expensesResponse.ok ? await expensesResponse.json() : [];
 
-        const monthFilter = document.getElementById('month-category').value;
+        // Fetch all investments if not present in summary data
+        let investments = data.investments;
+        if (!investments || investments.length === 0) {
+            const invResponse = await fetch(`http://localhost:5001/api/investments/${userId}`);
+            if (invResponse.ok) {
+                investments = await invResponse.json();
+            }
+        }
+
+        const monthFilter = document.getElementById('month-category') ? document.getElementById('month-category').value : 'All';
 
         // Filter expenses by month if specified
         let filteredExpenses = allExpenses;
@@ -89,10 +99,13 @@ async function updateCharts(data) {
             });
         }
 
-        // Update Category Chart
+        // 1. Update Category Breakdown Pie Chart
         updateCategoryChart(filteredExpenses);
 
-        // Update Income vs Expense Chart
+        // 2. Update Investment Growth Bar Chart
+        updateInvestmentGrowthChart(investments || []);
+
+        // 3. Update Income vs Expense Trend Bar Chart
         updateIncomeExpenseChart(allExpenses);
     } catch (error) {
         console.error('Chart update error:', error);
@@ -100,50 +113,224 @@ async function updateCharts(data) {
 }
 
 /**
- * Update Category Pie Chart
+ * Update Category Pie Chart (Frontend Innovation: Visual Expense Breakdown)
  */
 function updateCategoryChart(expenses) {
-    const categoryData = {};
-    expenses.forEach(expense => {
-        categoryData[expense.category] = (categoryData[expense.category] || 0) + parseFloat(expense.amount);
-    });
-
-    const labels = Object.keys(categoryData);
-    const data = Object.values(categoryData);
-
-    const colors = [
-        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
-        '#FF9F40', '#C9CBCF', '#FF6384', '#36A2EB', '#FFCE56'
-    ];
-
     const ctx = document.getElementById('categoryChart');
+    const emptyState = document.getElementById('category-empty-state');
     if (!ctx) return;
 
     // Destroy existing chart if it exists
     if (categoryChartInstance) {
         categoryChartInstance.destroy();
+        categoryChartInstance = null;
     }
 
+    if (!expenses || expenses.length === 0) {
+        if (emptyState) emptyState.style.display = 'flex';
+        ctx.style.display = 'none';
+        return;
+    }
+
+    const categoryData = {};
+    expenses.forEach(expense => {
+        const cat = expense.category || 'Other';
+        categoryData[cat] = (categoryData[cat] || 0) + parseFloat(expense.amount || 0);
+    });
+
+    const labels = Object.keys(categoryData);
+    const data = Object.values(categoryData);
+    const totalSpent = data.reduce((sum, val) => sum + val, 0);
+
+    if (labels.length === 0 || totalSpent === 0) {
+        if (emptyState) emptyState.style.display = 'flex';
+        ctx.style.display = 'none';
+        return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+    ctx.style.display = 'block';
+
+    const vibrantPalette = [
+        '#6366f1', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6',
+        '#06b6d4', '#f43f5e', '#14b8a6', '#eab308', '#3b82f6'
+    ];
+
     categoryChartInstance = new Chart(ctx, {
-        type: 'doughnut',
+        type: 'pie', // Explicitly a Pie Chart for Visual Financial Innovation
         data: {
             labels: labels,
             datasets: [{
                 data: data,
-                backgroundColor: colors.slice(0, labels.length),
-                borderColor: '#fff',
-                borderWidth: 2
+                backgroundColor: vibrantPalette.slice(0, labels.length),
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                hoverOffset: 10
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             plugins: {
                 legend: {
                     position: 'bottom',
                     labels: {
-                        padding: 15,
+                        padding: 12,
+                        font: { size: 12, weight: '600', family: "'Segoe UI', sans-serif" },
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.raw || 0;
+                            const percentage = totalSpent > 0 ? ((value / totalSpent) * 100).toFixed(1) : 0;
+                            return ` ${label}: ₹${Number(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${percentage}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+/**
+ * Update Investment Growth Bar Graph (Frontend Innovation: Visual Portfolio Returns)
+ */
+function updateInvestmentGrowthChart(investments) {
+    const ctx = document.getElementById('investmentGrowthChart');
+    const emptyState = document.getElementById('investment-empty-state');
+    if (!ctx) return;
+
+    if (investmentGrowthChartInstance) {
+        investmentGrowthChartInstance.destroy();
+        investmentGrowthChartInstance = null;
+    }
+
+    if (!investments || investments.length === 0) {
+        if (emptyState) emptyState.style.display = 'flex';
+        ctx.style.display = 'none';
+        return;
+    }
+
+    let rdInvested = 0;
+    let rdMaturity = 0;
+    let fdInvested = 0;
+    let fdMaturity = 0;
+
+    investments.forEach(asset => {
+        const principal = parseFloat(asset.principal) || 0;
+        const r = (parseFloat(asset.rate) || 0) / 100;
+        const t = parseFloat(asset.tenure) || 0;
+
+        if (asset.type === 'FD') {
+            // Quarterly compounding for Fixed Deposits
+            const mat = principal * Math.pow((1 + r / 4), (4 * t));
+            fdInvested += principal;
+            fdMaturity += mat;
+        } else if (asset.type === 'RD') {
+            // Monthly compounding for Recurring Deposits
+            const totalMonths = t * 12;
+            const netInvested = principal * totalMonths;
+            let mat = 0;
+            for (let i = 1; i <= totalMonths; i++) {
+                mat += principal * Math.pow((1 + r / 4), (4 * (totalMonths - i + 1) / 12));
+            }
+            rdInvested += netInvested;
+            rdMaturity += mat;
+        }
+    });
+
+    const totalInvested = rdInvested + fdInvested;
+    const totalMaturity = rdMaturity + fdMaturity;
+
+    if (totalInvested === 0) {
+        if (emptyState) emptyState.style.display = 'flex';
+        ctx.style.display = 'none';
+        return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+    ctx.style.display = 'block';
+
+    const labels = [];
+    const investedData = [];
+    const maturityData = [];
+
+    if (rdInvested > 0) {
+        labels.push('RD (Recurring)');
+        investedData.push(Math.round(rdInvested));
+        maturityData.push(Math.round(rdMaturity));
+    }
+    if (fdInvested > 0) {
+        labels.push('FD (Fixed)');
+        investedData.push(Math.round(fdInvested));
+        maturityData.push(Math.round(fdMaturity));
+    }
+    labels.push('Total Portfolio');
+    investedData.push(Math.round(totalInvested));
+    maturityData.push(Math.round(totalMaturity));
+
+    investmentGrowthChartInstance = new Chart(ctx, {
+        type: 'bar', // Bar graph displaying investment growth & maturity returns
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Invested Principal',
+                    data: investedData,
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 6,
+                    barPercentage: 0.65
+                },
+                {
+                    label: 'Projected Maturity Value',
+                    data: maturityData,
+                    backgroundColor: '#10b981',
+                    borderRadius: 6,
+                    barPercentage: 0.65
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 12,
                         font: { size: 12, weight: '600' }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const val = context.raw || 0;
+                            return ` ${context.dataset.label}: ₹${val.toLocaleString('en-IN')}`;
+                        },
+                        afterBody: function(items) {
+                            if (items.length >= 2) {
+                                const invested = items[0].raw || 0;
+                                const maturity = items[1].raw || 0;
+                                const gain = maturity - invested;
+                                const pct = invested > 0 ? ((gain / invested) * 100).toFixed(1) : 0;
+                                return `Estimated Profit: +₹${gain.toLocaleString('en-IN')} (+${pct}%)`;
+                            }
+                            return '';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '₹' + Number(value).toLocaleString('en-IN');
+                        }
                     }
                 }
             }
@@ -162,7 +349,9 @@ function updateIncomeExpenseChart(allExpenses) {
     allExpenses.forEach(expense => {
         const date = new Date(expense.date);
         const month = date.getMonth();
-        monthlyExpenses[month] += parseFloat(expense.amount);
+        if (month >= 0 && month < 12) {
+            monthlyExpenses[month] += parseFloat(expense.amount || 0);
+        }
     });
 
     const monthlyIncome = new Array(12).fill(salary);
@@ -173,6 +362,7 @@ function updateIncomeExpenseChart(allExpenses) {
     // Destroy existing chart if it exists
     if (incomeExpenseChartInstance) {
         incomeExpenseChartInstance.destroy();
+        incomeExpenseChartInstance = null;
     }
 
     incomeExpenseChartInstance = new Chart(ctx, {
@@ -181,13 +371,13 @@ function updateIncomeExpenseChart(allExpenses) {
             labels: months,
             datasets: [
                 {
-                    label: 'Income',
+                    label: 'Monthly Income',
                     data: monthlyIncome,
-                    backgroundColor: '#22c55e',
+                    backgroundColor: '#10b981',
                     borderRadius: 6
                 },
                 {
-                    label: 'Expenses',
+                    label: 'Monthly Expenses',
                     data: monthlyExpenses,
                     backgroundColor: '#ef4444',
                     borderRadius: 6
@@ -196,12 +386,21 @@ function updateIncomeExpenseChart(allExpenses) {
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             plugins: {
                 legend: {
+                    position: 'bottom',
                     labels: {
-                        padding: 15,
+                        padding: 12,
                         font: { size: 12, weight: '600' }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const val = context.raw || 0;
+                            return ` ${context.dataset.label}: ₹${val.toLocaleString('en-IN')}`;
+                        }
                     }
                 }
             },
@@ -210,7 +409,7 @@ function updateIncomeExpenseChart(allExpenses) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '₹' + value.toLocaleString();
+                            return '₹' + Number(value).toLocaleString('en-IN');
                         }
                     }
                 }
@@ -223,8 +422,10 @@ function updateIncomeExpenseChart(allExpenses) {
  * Setup Month Filter Listeners
  */
 function setupMonthFilters() {
-    document.getElementById('month-category').addEventListener('change', loadDashboardData);
-    document.getElementById('month-cashflow').addEventListener('change', loadDashboardData);
+    const monthCat = document.getElementById('month-category');
+    if (monthCat) {
+        monthCat.addEventListener('change', loadDashboardData);
+    }
 }
 
 /**
